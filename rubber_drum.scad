@@ -2,6 +2,8 @@
 // Dout = 68 + 2 x 3 = 74
 
 drum();
+translate([0, 0, -2.5])
+tor();
 
 module drum() {
   difference() {
@@ -9,6 +11,7 @@ module drum() {
     drum_cut();
   }
 }  
+
 
 module drum_cut() {
   cylinder(d=64, h=6, $fn=128, center=true);
@@ -20,4 +23,10 @@ module drum_cut() {
   mirror([1, 1, 0])
   translate([0, 0, -1])
   cube([80, 2, 5], center=true);
+}
+
+module tor() {
+  rotate_extrude($fn = 128)
+  translate([37-3/2, 0, 0])
+  circle(d=3, $fn=64);
 }
