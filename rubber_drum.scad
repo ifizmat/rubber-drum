@@ -28,10 +28,19 @@ module drum_cut() {
   mirror([1, 1, 0])
   translate([0, 0, -2])
   cube([80, 2, 7], center=true);
+
+  translate([0, 0, -1])
+  tor_groove();
 }
 
 module tor() {
   rotate_extrude($fn = 128)
   translate([37-3/2, 0, 0])
   circle(d=3, $fn=64);
+}
+
+module tor_groove() {
+  rotate_extrude($fn = 128)
+  translate([37.5, 0, 0])
+  circle(d=4, $fn=64);
 }
