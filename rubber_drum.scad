@@ -4,6 +4,29 @@
 drum();
 //drum_base()
 //drum_cut();
+//translate([0, 0, -1])
+//tor_hill();
+
+translate([0, 0, -1])
+lock_ring();
+
+module lock_ring() {
+  difference() {
+    cylinder(d=79, h=4, $fn=128, center=true);
+    lock_ring_cut();
+  }
+//rotate_extrude($fn = 128)
+//translate([40, 0, 0])
+//square([5, 3], center=true);
+}
+
+module lock_ring_cut() {
+  cylinder(d=76, h=4+1, $fn=128, center=true);
+
+//rotate_extrude($fn = 128)
+//translate([40, 0, 0])
+//square([5, 3], center=true);
+}
 
 module drum() {
   difference() {
@@ -44,3 +67,10 @@ module tor_groove() {
   translate([37.5, 0, 0])
   circle(d=4, $fn=64);
 }
+
+module tor_hill() {
+  rotate_extrude($fn = 128)
+  translate([38, 0, 0])
+  circle(d=4, $fn=64);
+}
+
