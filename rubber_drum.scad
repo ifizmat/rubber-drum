@@ -11,7 +11,7 @@
 //lock_ring();
 //lock_ring_cut();
 
-lock_arc();
+lock_arc2();
 //nut_m4_hole();
 
 
@@ -20,10 +20,23 @@ module lock_arc() {
     hull() {
       rotate([90, 0, 0])
       cylinder(d=12, h=6, $fn=64, center=true);
-      translate([12, 0, -4])
+      translate([9, 0, -4])
       cube([4, 6, 4], center=true);
     }
     translate([0, 8, 0])
+    lock_arc_cut();
+  }
+}
+
+module lock_arc2() {
+  difference() {
+    hull() {
+      rotate([90, 0, 0])
+      cylinder(d=12, h=3, $fn=64, center=true);
+      translate([9, 0, -4])
+      cube([4, 3, 4], center=true);
+    }
+    translate([0, 12, 0])
     lock_arc_cut();
   }
 }
