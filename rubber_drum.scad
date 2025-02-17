@@ -1,18 +1,20 @@
 // Din = 68
 // Dout = 68 + 2 x 3 = 74
 
-drum();
+//drum();
 //drum_base()
 //drum_cut();
 //translate([0, 0, -1])
 //tor_hill();
 
-translate([0, 0, -1])
+//translate([0, 0, -1])
 lock_ring();
+//lock_ring_cut();
 
 module lock_ring() {
   difference() {
-    cylinder(d=79, h=4, $fn=128, center=true);
+    lock_ring_base();
+    
     lock_ring_cut();
   }
 //rotate_extrude($fn = 128)
@@ -20,8 +22,19 @@ module lock_ring() {
 //square([5, 3], center=true);
 }
 
+module lock_ring_base() {
+  difference() {
+    cylinder(d=79, h=4, $fn=128, center=true);
+    cylinder(d=76, h=4+1, $fn=128, center=true);
+  }
+  tor_hill();  
+}
+
 module lock_ring_cut() {
-  cylinder(d=76, h=4+1, $fn=128, center=true);
+  difference() {
+    cylinder(d=84, h=4+2, $fn=128, center=true);
+    cylinder(d=79, h=4+3, $fn=128, center=true);
+  }
 
 //rotate_extrude($fn = 128)
 //translate([40, 0, 0])
@@ -70,7 +83,7 @@ module tor_groove() {
 
 module tor_hill() {
   rotate_extrude($fn = 128)
-  translate([38, 0, 0])
+  translate([38.9, 0, 0])
+  scale([1.4, 0.7])
   circle(d=4, $fn=64);
 }
-
