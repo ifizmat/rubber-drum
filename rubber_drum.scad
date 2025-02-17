@@ -8,10 +8,9 @@
 //tor_hill();
 
 //translate([0, 0, -1])
-//lock_ring();
+lock_ring();
 //lock_ring_cut();
 
-lock_arc2();
 //nut_m4_hole();
 
 
@@ -71,6 +70,14 @@ module lock_ring() {
     
     lock_ring_cut();
   }
+  translate([39+10, -4.5, 4])
+  rotate([0, 0, 180])
+  lock_arc();
+  
+  translate([39+10, 3, 4])
+  rotate([0, 0, 180])
+  lock_arc2();
+
 //rotate_extrude($fn = 128)
 //translate([40, 0, 0])
 //square([5, 3], center=true);
@@ -89,6 +96,8 @@ module lock_ring_cut() {
     cylinder(d=84, h=4+2, $fn=128, center=true);
     cylinder(d=79, h=4+3, $fn=128, center=true);
   }
+  translate([38, 0, 0])
+  cube([6, 3, 5], center=true);
 
 //rotate_extrude($fn = 128)
 //translate([40, 0, 0])
