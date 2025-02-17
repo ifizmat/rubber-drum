@@ -8,8 +8,49 @@
 //tor_hill();
 
 //translate([0, 0, -1])
-lock_ring();
+//lock_ring();
 //lock_ring_cut();
+
+lock_arc();
+//nut_m4_hole();
+
+
+module lock_arc() {
+  difference() {
+    hull() {
+      rotate([90, 0, 0])
+      cylinder(d=12, h=6, $fn=64, center=true);
+      translate([12, 0, -4])
+      cube([4, 6, 4], center=true);
+    }
+    translate([0, 8, 0])
+    lock_arc_cut();
+  }
+}
+
+module lock_arc_cut() {
+  rotate([0, 0, 90])
+  screw_hole_proof();
+}
+
+module nut_m4_hole() {
+  //cylinder(d=8, h=20, $fn=64, center=true);
+  rotate([0, 90, 0])
+  cylinder(d=8.2, h=18, $fn=6, center=true);
+}
+
+module screw_hole_proof() {
+  hull(){
+    translate([0, 0, 3.8])
+    rotate([0, 90, 0])
+    cylinder(d=0.5, h=31, $fn=64, center=true);
+    
+    rotate([0, 90, 0])
+    cylinder(d=4.5, h=31, $fn=64, center=true);
+  }
+  nut_m4_hole();
+}
+
 
 module lock_ring() {
   difference() {
