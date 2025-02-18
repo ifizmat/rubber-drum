@@ -8,10 +8,50 @@
 //tor_hill();
 
 //translate([0, 0, -1])
-lock_ring();
+//lock_ring();
+lock_ring_small();
 //lock_ring_cut();
 
 //nut_m4_hole();
+
+module lock_ring_small_base() {
+  difference() {
+    cylinder(d=78, h=4, $fn=128, center=true);
+    cylinder(d=75, h=4+1, $fn=128, center=true);
+  }
+  tor_hill_small();  
+}
+
+module lock_ring_small() {
+  difference() {
+    lock_ring_small_base();
+    
+    lock_ring_small_cut();
+  }
+  translate([39+10, -5.5-0.6, 4])
+  rotate([0, 0, 177])
+  lock_arc();
+  
+  translate([39+10, 4+0.6, 4])
+  rotate([0, 0, 183])
+  lock_arc2();
+}
+
+module lock_ring_small_cut() {
+  difference() {
+    cylinder(d=84, h=4+2, $fn=128, center=true);
+    cylinder(d=78, h=4+3, $fn=128, center=true);
+  }
+  translate([37, 0, 0])
+  cube([6, 5, 5], center=true);
+}
+
+module tor_hill_small() {
+  rotate_extrude($fn = 128)
+  translate([37.9, 0, 0])
+  scale([1.4, 0.7])
+  circle(d=4, $fn=64);
+}
 
 
 module lock_arc() {
@@ -63,7 +103,6 @@ module screw_hole_proof() {
   nut_m4_hole();
 }
 
-
 module lock_ring() {
   difference() {
     lock_ring_base();
@@ -98,10 +137,6 @@ module lock_ring_cut() {
   }
   translate([38, 0, 0])
   cube([6, 3, 5], center=true);
-
-//rotate_extrude($fn = 128)
-//translate([40, 0, 0])
-//square([5, 3], center=true);
 }
 
 module drum() {
