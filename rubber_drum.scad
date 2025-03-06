@@ -1,26 +1,39 @@
 // Din = 68
 // Dout = 68 + 2 x 3 = 74
 
+//translate([0, 0, 11])
 //drum();
-//drum_base()
+//drum_base();
 //drum_cut();
 //translate([0, 0, -1])
 //tor_hill();
 
 //translate([0, 0, -1])
 //lock_ring();
-lock_ring_small();
+//lock_ring_small();
 //lock_ring_cut();
 
 //nut_m4_hole();
 
-module lock_ring_small_base() {
-  difference() {
-    cylinder(d=78, h=4, $fn=128, center=true);
-    cylinder(d=75, h=4+1, $fn=128, center=true);
-  }
-  tor_hill_small();  
+//rotate([180, 0, 0])
+//drum2();
+//drum_base2();
+
+general_view();
+
+module general_view() {
+  drum2();
+  rotate([0, 0, 8])
+  translate([0, 0, -12])
+  lock_ring_small();
 }
+
+module drum2() {
+  difference() {
+    drum_base2();
+    drum_cut2();
+  }
+}  
 
 module lock_ring_small() {
   difference() {
@@ -36,6 +49,36 @@ module lock_ring_small() {
   rotate([0, 0, 183])
   lock_arc2();
 }
+
+module drum_base2() {
+  cylinder(d=74, h=5+5, $fn=128, center=true);
+  translate([0, 0, -2.5-5/2])
+  tor();
+}
+
+module drum_cut2() {
+  cylinder(d=64, h=6+5, $fn=128, center=true);
+  translate([0, 0, -1-4.5])
+  cylinder(d=68, h=5+5, $fn=128, center=true);
+
+  translate([0, 0, -2-2])
+  cube([80, 2, 7], center=true);
+  mirror([1, 1, 0])
+  translate([0, 0, -2-2])
+  cube([80, 2, 7], center=true);
+
+  translate([0, 0, -1+2.5])
+  tor_groove();
+}
+
+module lock_ring_small_base() {
+  difference() {
+    cylinder(d=78, h=4, $fn=128, center=true);
+    cylinder(d=75, h=4+1, $fn=128, center=true);
+  }
+  tor_hill_small();  
+}
+
 
 module lock_ring_small_cut() {
   difference() {
