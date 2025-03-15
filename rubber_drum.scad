@@ -10,7 +10,7 @@
 
 //translate([0, 0, -1])
 //lock_ring();
-//lock_ring_small();
+lock_ring_small();
 //lock_ring_cut();
 
 //nut_m4_hole();
@@ -19,7 +19,27 @@
 //drum2();
 //drum_base2();
 
-general_view();
+//general_view();
+//fix_lock();
+translate([37, 5])
+rotate([0, 0, 5])
+linear_extrude(4, center=true)
+polygon([[0, 0], [8, 0], [0, 10]]);
+
+mirror([0, 1, 0])
+translate([36.5, 7])
+rotate([0, 0, 10])
+linear_extrude(4, center=true)
+polygon([[0, 0], [9, 0], [0, 11]]);
+
+module fix_lock() {
+  difference() {
+    lock_ring_small_base();
+    
+    #lock_ring_small_cut();
+  }
+  
+}
 
 module general_view() {
   drum2();
